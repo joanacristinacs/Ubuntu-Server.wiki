@@ -1,5 +1,5 @@
 # 1.1 Introdução
-O Ubuntu Server é uma das distribuições Linux mais populares e amplamente utilizadas no ambiente de servidores. Desenvolvido pela Canonical Ltd., ele é uma versão do sistema operacional Ubuntu otimizada para operação em servidores, oferecendo uma plataforma robusta, segura e de alto desempenho para a hospedagem de websites, aplicativos, bancos de dados, e diversos serviços de rede.
+O Ubuntu Server é uma distribuição Linux amplamente reconhecida e utilizada em servidores. Criada pela Canonical Ltd., esta versão do Ubuntu é especialmente ajustada para operações em servidores, proporcionando uma plataforma segura, robusta e de alto desempenho para hospedagem de websites, aplicativos, bancos de dados e diversos serviços de rede.
 
 ## 1.2 Baixar o .iso
 Acesse o [site oficial](https://ubuntu.com/download/server) do Ubuntu Server e faça o download do arquivo .iso em seu computador. <br>
@@ -107,5 +107,4 @@ Instalação concluída! <br>
 ![Captura de tela 2024-06-17 155117](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/46281e10-166b-4430-ae91-cec8a1c678b7) <br>
 
 
-
-Pronto! A instalação foi concluída e o servidor está pronto para as próximas etapas, basta acessá-lo com o usuário e senha que foram adicionados nas etapas anteriores .
+Pronto! A instalação foi finalizada e o servidor está preparado para as próximas etapas. Você pode acessá-lo utilizando o nome de usuário e a senha definidos nas etapas anteriores.
