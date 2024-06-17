@@ -1,14 +1,14 @@
-1.1 Introdução
+# 1.1 Introdução
 O Ubuntu Server é uma das distribuições Linux mais populares e amplamente utilizadas no ambiente de servidores. Desenvolvido pela Canonical Ltd., ele é uma versão do sistema operacional Ubuntu otimizada para operação em servidores, oferecendo uma plataforma robusta, segura e de alto desempenho para a hospedagem de websites, aplicativos, bancos de dados, e diversos serviços de rede.
 
-1.2 Baixar o .iso
+## 1.2 Baixar o .iso
 Acesse o [site oficial](https://ubuntu.com/download/server) do Ubuntu Server e faça o download do arquivo .iso em seu computador. <br>
 
 ![Captura de tela 2024-06-17 151953](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/b03b697a-3e64-4aae-9887-8f62115c71cd) <br>
 
 Espere até que o download seja finalizado para continuar com a instalação.
 
-1.3 Criando a máquina virtual no VirtualBox
+## 1.3 Criando a máquina virtual no VirtualBox
 Neste estágio, vamos criar e configurar nossa máquina virtual utilizando o VirtualBox.
 
 Esta é a tela principal do VM VirtualBox. Para adicionar uma nova máquina virtual, em “Máquina” após clique no botão "Novo". <br>
