@@ -108,3 +108,43 @@ Instalação concluída! <br>
 
 
 Pronto! A instalação foi finalizada e o servidor está preparado para as próximas etapas. Você pode acessá-lo utilizando o nome de usuário e a senha definidos nas etapas anteriores.
+
+# 2. Iniciando com o Ubuntu Server
+
+Neste ponto, após a criação da máquina virtual e a instalação bem-sucedida do Ubuntu Server, estamos prontos para iniciar a configuração e implementação do nosso servidor.
+
+## 2.1 Ajustes na Placa de Rede
+
+Colocar a placa de rede em modo bridge permite que a máquina host atue como uma ponte entre a sua própria rede e a rede da máquina virtual (guest). O modo promíscuo permite que a máquina virtual receba pacotes destinados a endereços MAC diferentes do seu próprio endereço. <br>
+
+https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/b4ccdb39-d312-4e51-9db7-e5797d213527 <br>
+
+## 2.2 Atualizando e Instalando Pacotes
+
+Após finalizar a instalação do Ubuntu Server, é fundamental realizar algumas configurações adicionais para garantir que o sistema esteja atualizado, seguro e preparado para uso.
+
+### 2.2.1 Atualização de Pacotes
+
+Para atualizar a lista de pacotes disponíveis e garantir que todos os pacotes instalados estejam na versão mais recente, execute o comando:
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+### 2.2.2 Instalação de Pacotes Adicionais
+
+Para instalar o pacote `net-tools`, que inclui utilitários de rede como `ifconfig` e `netstat`, utilize o comando:
+
+```bash
+sudo apt install net-tools
+```
+
+Após a instalação, você pode verificar se o `net-tools` foi instalado corretamente utilizando o comando `ifconfig` para exibir as informações de rede ou `netstat` para visualizar estatísticas de rede.
+
+Para instalar o navegador de texto `links`, que permite navegar na internet diretamente do terminal, use o seguinte comando:
+
+```bash
+sudo apt install links
+```
+
+Depois de completar essas etapas, seu Ubuntu Server estará atualizado e equipado com ferramentas essenciais para a administração de rede. Certifique-se de manter o sistema sempre atualizado para garantir a máxima segurança e desempenho.
