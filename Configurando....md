@@ -259,7 +259,9 @@ nano 50-cloud-init.yaml
 ```
 
 <br>
+
 ![Captura de tela 2024-06-17 164231](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/a831c11e-0a9f-4e21-a9f3-d0755c327d4d)
+
 <br>
 
 Aplique as configurações de rede:
