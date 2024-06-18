@@ -461,8 +461,10 @@ Depois de realizar todas as configurações, é necessário reiniciar o ProFTPD 
 
 ```bash
  systemctl restart proftpd
-Verifique o status do ProFTPD para garantir que esteja funcionando corretamente:
 ```
+
+Verifique o status do ProFTPD para garantir que esteja funcionando corretamente:
+
 
 ```bash
  systemctl status proftpd
@@ -473,7 +475,7 @@ Vamos criar alguns arquivos de teste no diretório FTP:
 <br> 
 
 ```bash
-touch ftp/onepiece.mov <br> 
+touch ftp/onepiece.mov 
 touch ftp/one-piece.jpg
 ```
 
