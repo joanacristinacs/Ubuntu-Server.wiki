@@ -148,3 +148,76 @@ sudo apt install links
 ```
 
 Depois de completar essas etapas, seu Ubuntu Server estará atualizado e equipado com ferramentas essenciais para a administração de rede. Certifique-se de manter o sistema sempre atualizado para garantir a máxima segurança e desempenho.
+
+# 3. Apache
+
+O Apache HTTP Server, frequentemente referido apenas como Apache, destaca-se como um dos servidores web mais populares e amplamente adotados globalmente. Desenvolvido e mantido pela Apache Software Foundation, este software de código aberto e multiplataforma possibilita a entrega eficiente e segura de conteúdo web.
+
+## 3.1 Instalação
+Primeiramente, você deve acessar seu servidor com privilégios de superusuário. Depois, utilize o comando apt para instalar o pacote apache2 e a documentação do Apache.
+
+sudo su     
+apt install apache2 apache2-doc
+## 3.2 Habilitando UTF-8 no Apache
+Para assegurar que o Apache entregue páginas com a codificação UTF-8 por padrão, você deve editar o arquivo de configuração de charset.
+
+cd /etc/apache2     
+nano conf-available/charset.conf
+
+Adicione ou descomente “AddDefaultCharset UTF-8”: <br>
+
+![Captura de tela 2024-06-17 161131](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/447c6c31-f4f3-4cc6-bc8a-c2a8a16c1682) <br>
+
+## 3.3 Adicionando um novo site
+Copie a configuração padrão do site para criar uma nova configuração para app.joana.com.
+
+cp sites-available/000-default.conf sites-available/app.joana.com.conf
+
+Modifique o novo arquivo de configuração do site.
+nano sites-available/app.joana.com.conf
+
+Modifique o conteúdo do arquivo para ajustar à configuração do seu novo site:
+
+![Captura de tela 2024-06-17 161833](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/948bcf00-78ba-4e25-80ae-dd29189e62d6)
+
+## 3.4 Ativar o Novo Site e Desativar o Site Padrão
+Ative o novo site e desative o site padrão.
+
+a2ensite app.joana.com.conf     
+a2dissite 000-default.conf
+
+## 3.5 Criar Diretório e Arquivo HTML do Site
+Crie o diretório principal para os documentos do seu novo site e adicione um arquivo index.html.
+
+ mkdir /var/www/app.joana.com     
+ nano /var/www/app.joana.com/index.html
+
+Adicione algum conteúdo HTML básico ao arquivo index.html. <br>
+
+![Captura de tela 2024-06-17 163011](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/a149f263-9860-459f-8990-60efed215d53)
+
+<br>
+
+
+## 3.6 Reiniciando o Serviço Apache
+Depois de aplicar todas as configurações, é necessário reiniciar o Apache para que as alterações sejam aplicadas e tenham efeito com o comando:
+
+ systemctl restart apache2
+Verifique se o Apache está funcionando corretamente.
+
+ systemctl status apache2
+
+## 3.7 Testando o Servidor Web
+Por fim, vamos testar o servidor web acessando o endereço 127.0.0.1, basta digitar o comando abaixo:
+
+ links 127.0.0.1
+a saída será o site que adicionamos:
+
+<br>
+![Captura de tela 2024-06-17 163011](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/7357a0d3-a0e9-4d91-bd6c-03804e921911)<br>
+
+
+<br>
+![Captura de tela 2024-06-17 163340](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/6b9a6d77-4ed2-4b9d-b5df-0ea604ba865e) <br>
+
+
