@@ -156,13 +156,18 @@ O Apache HTTP Server, frequentemente referido apenas como Apache, destaca-se com
 ## 3.1 Instalação
 Primeiramente, você deve acessar seu servidor com privilégios de superusuário. Depois, utilize o comando apt para instalar o pacote apache2 e a documentação do Apache.
 
+```bash
 sudo su     
 apt install apache2 apache2-doc
+```
+
 ## 3.2 Habilitando UTF-8 no Apache
 Para assegurar que o Apache entregue páginas com a codificação UTF-8 por padrão, você deve editar o arquivo de configuração de charset.
 
+```bash
 cd /etc/apache2     
 nano conf-available/charset.conf
+```
 
 Adicione ou descomente “AddDefaultCharset UTF-8”: <br>
 
@@ -171,11 +176,14 @@ Adicione ou descomente “AddDefaultCharset UTF-8”: <br>
 ## 3.3 Adicionando um novo site
 Copie a configuração padrão do site para criar uma nova configuração para app.joana.com.
 
+```bash
 cp sites-available/000-default.conf sites-available/app.joana.com.conf
-
+```
 Modifique o novo arquivo de configuração do site.
-nano sites-available/app.joana.com.conf
 
+```bash
+nano sites-available/app.joana.com.conf
+```
 Modifique o conteúdo do arquivo para ajustar à configuração do seu novo site:
 
 ![Captura de tela 2024-06-17 161833](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/948bcf00-78ba-4e25-80ae-dd29189e62d6)
@@ -183,14 +191,18 @@ Modifique o conteúdo do arquivo para ajustar à configuração do seu novo site
 ## 3.4 Ativar o Novo Site e Desativar o Site Padrão
 Ative o novo site e desative o site padrão.
 
+```bash
 a2ensite app.joana.com.conf     
 a2dissite 000-default.conf
+```
 
 ## 3.5 Criar Diretório e Arquivo HTML do Site
 Crie o diretório principal para os documentos do seu novo site e adicione um arquivo index.html.
 
+```bash
  mkdir /var/www/app.joana.com     
  nano /var/www/app.joana.com/index.html
+```
 
 Adicione algum conteúdo HTML básico ao arquivo index.html. <br>
 
@@ -202,15 +214,22 @@ Adicione algum conteúdo HTML básico ao arquivo index.html. <br>
 ## 3.6 Reiniciando o Serviço Apache
 Depois de aplicar todas as configurações, é necessário reiniciar o Apache para que as alterações sejam aplicadas e tenham efeito com o comando:
 
- systemctl restart apache2
+```bash
+systemctl restart apache2
+```
+
 Verifique se o Apache está funcionando corretamente.
 
+```bash
  systemctl status apache2
+```
 
 ## 3.7 Testando o Servidor Web
 Por fim, vamos testar o servidor web acessando o endereço 127.0.0.1, basta digitar o comando abaixo:
 
+```bash
  links 127.0.0.1
+```
 a saída será o site que adicionamos:
 <br>
 
@@ -224,16 +243,20 @@ O BIND9, que significa Berkeley Internet Name Domain version 9, é amplamente re
 ## 4.1 Instalação
 Primeiramente, você deve acessar seu servidor com privilégios de superusuário. Depois, utilize o comando apt para instalar o BIND9, juntamente com algumas utilidades adicionais e a documentação:
 
+```bash
  sudo su
  apt install bind9 bind9utils bind9-doc
+```
 
 ## 4.2 Configurando a Rede
 Vamos ajustar as configurações de rede para adotar um endereço IP fixo.
 
 Edite o arquivo 50-cloud-init.yaml para configurar um IP estático digitando o seguintes comandos:
 
+```bash
 cd /etc/netplan
 nano 50-cloud-init.yaml
+```
 
 <br>
 ![Captura de tela 2024-06-17 164231](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/a831c11e-0a9f-4e21-a9f3-d0755c327d4d)
@@ -241,45 +264,59 @@ nano 50-cloud-init.yaml
 
 Aplique as configurações de rede:
 
+```bash
 netplan apply
 Verifique se o IP foi configurado corretamente:
+```
 
 ip a
 4.3 Configurando o BIND
 1. Vamos acessar o diretório de configuração do BIND e fazer alterações nos arquivos de configuração.
 
+```bash
 cd /etc/bind
 ls -la
+```
 
 2.  Vamos configurar as zonas DNS.
 
+```bash
 nano named.conf.local
 Adicione as configurações para a zona direta e a zona reversa:
+```
 
 ![Captura de tela 2024-06-17 164928](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/b04a1079-bc43-496f-8194-984fd101c430)
 
 3. Vamos adicionar um servidor de encaminhamento DNS.
 
+```bash
  nano named.conf.options
+```
+
 Adicione a seguinte configuração no arquivo: <br>
 ![Captura de tela 2024-06-17 165138](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/aa46eb03-c9ab-4e65-b9e0-11d07ae87422) 
 <br>
 
 4. Vamos criar os arquivos de zona necessários.
 
+```bash
 cp db.local db.joana.com
 nano db.joana.com
+```
 
-Edite o arquivo db.joana.com para configurar a zona direta:
+Edite o arquivo "db.joana.com" para configurar a zona direta:
 <br>
 ![Captura de tela 2024-06-17 165624](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/60137cc0-7172-49cd-8ec4-63312ab5ae89)
 <br>
 
 Copie o arquivo de exemplo db.0 para criar o arquivo de zona reversa:
 
+```bash
  cp db.0 db.1.168.192.in-addr.arpa
  nano db.1.168.192.in-addr.arpa
-Edite o arquivo db.1.168.192.in-addr.arpa para configurar a zona reversa:
+```
+
+Edite o arquivo "db.1.168.192.in-addr.arpa" para configurar a zona reversa:
 <br>
 ![Captura de tela 2024-06-17 165659](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/acaa67db-f9e5-466b-a137-13a9ca50e141)
 <br>
@@ -288,32 +325,45 @@ Edite o arquivo db.1.168.192.in-addr.arpa para configurar a zona reversa:
 
 Abra o arquivo resolv.conf com o comando:
 
+```bash
  nano /etc/resolv.conf
+```
+
 Em seguida, insira a linha abaixo para definir o servidor DNS:
 
+```bash
  nameserver 192.168.1.254
+```
 
 6. Atualizando o arquivo hosts
 
 Edite o arquivo hosts com o comando:
 
+```bash
  nano /etc/hosts
 Adicione a entrada para o servidor DNS:
-
+```
  192.168.1.254 www.joana.com
 
 ## 4.4 Reiniciando o serviço BIND
 Para aplicar as configurações, reinicie o serviço BIND:
 
+```bash
   systemctl restart bind9
+```
+
 Verifique o status do BIND para garantir que esteja funcionando corretamente:
 
+```bash
   systemctl status bind9
+```
 
 ## 4.5 Testando a configuração DNS
 Use o nslookup para testar a configuração DNS:
 
+```bash
  nslookup servidor.joana.com
+```
 <br>
 
 ![Captura de tela 2024-06-17 170632](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/f961149e-f4ba-426f-a7cb-bc0f816e497b)
@@ -328,65 +378,103 @@ O ProFTPD (Professional FTP Daemon) é um servidor FTP altamente configurável e
 5.1 Instalação
 Primeiramente, você deve acessar seu servidor com privilégios de superusuário. Depois, utilize o comando apt para instalar o pacote ProFTPD e sua documentação.
 
+```bash
 sudo su
 apt install proftpd proftpd-doc
+```
+
 5.2 Configurando o ProFTPD
 1 - Navegue até o diretório de configuração do ProFTPD:
 
+```bash
 cd /etc/proftpd
+```
+
 2 - Faça um cópia de segurança do arquivo de configuração padrão:
 
+```bash
 cp proftpd.conf proftpd.conf.backup
+```
+
 3 - Edite o arquivo de configuração do ProFTPD:
 
+```bash
 nano proftpd.conf
+```
+
 Dentro do arquivo, altere as seguintes configurações:
 <br>
 ![Captura de tela 2024-06-17 174555](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/bd15b3be-4dfb-438e-8330-a298cc596c74)
 <br>
 
-Configurações feitas:
+### Configurações feitas:
 
-- UseIPv6 off: Desligue o suporte a IPv6 para simplificar a configuração do sistema.
-- ServerName "israel-server": Especifique o nome do servidor FTP, substituindo "israel-server" pelo nome desejado.
-- DefaultRoot ~: Defina o diretório raiz padrão para os usuários FTP, restringindo o acesso apenas a esse diretório.
-- RequireValidShell off: Permita que usuários com shells inválidos se conectem, útil para usuários FTP que não necessitam de acesso ao shell.
-- MaxInstances 2: Limite o número de conexões simultâneas a 2 (ajuste este valor conforme necessário).
+- **UseIPv6 off:** Desligue o suporte a IPv6 para simplificar a configuração do sistema.
+- **ServerName "joana-server":** Especifique o nome do servidor FTP.
+- **DefaultRoot ~:** Defina o diretório raiz padrão para os usuários FTP, restringindo o acesso apenas a esse diretório.
+- **RequireValidShell off:** Permita que usuários com shells inválidos se conectem, útil para usuários FTP que não necessitam de acesso ao shell.
+- **MaxInstances 2:** Limite o número de conexões simultâneas a 2 (ajuste este valor conforme necessário).
+
 
 ## 5.3 Adicionando um usuário
 Vamos adicionar um novo usuário FTP utilizando o comando:
 
+```bash
 sudo adduser user1
+```
+
 ## 5.4 Adicionando uma pasta para o usuário
 Vamos acessar o diretório do novo usuário e configurar uma pasta específica para FTP.
 <br> 
+
+```bash
 cd /home/user1
 mkdir ftp
+```
+
 Vamos modificar o arquivo /etc/passwd para definir o diretório FTP e impedir o login do usuário.
 <br> 
+
+```bash
 nano /etc/passwd
+```
+
 Encontre a linha correspondente ao usuário user1 e modifique-a para:
 <br> 
+
+```bash
 user1:x:1001:1001:Usuario FTP 01,,,:/home/user1/ftp:/bin/nologin
+```
+
 <br> 
 Ajuste as permissões da pasta ftp:
 
+```bash
 chown user1:user1 ftp
 chmod 770 ftp
+```
 
 ## 5.5 Reiniciando o ProFTPD
 Depois de realizar todas as configurações, é necessário reiniciar o ProFTPD para que as alterações entrem em vigor.
 
+```bash
  systemctl restart proftpd
 Verifique o status do ProFTPD para garantir que esteja funcionando corretamente:
+```
 
+```bash
  systemctl status proftpd
+```
 
 ## 5.6 Testando a Configuração
 Vamos criar alguns arquivos de teste no diretório FTP:
 <br> 
+
+```bash
 touch ftp/onepiece.mov <br> 
 touch ftp/one-piece.jpg
+```
+
 <br> 
 Ao seguir estes passos, você terá instalado e configurado o servidor FTP ProFTPD no seu Ubuntu Server. Essas configurações iniciais asseguram que o servidor esteja preparado para realizar transferências de arquivos de maneira segura e eficiente.
 
@@ -396,21 +484,35 @@ O Samba é um pacote de software livre amplamente usado em sistemas operacionais
 ## 6.1 Instalação
 Primeiramente, você deve acessar seu servidor com privilégios de superusuário. Depois, utilize o comando apt para instalar o Samba e seus pacotes comuns.
 
+```bash
   sudo su
   apt install samba samba-common
+```
 
 ## 6.2 Configurando o Samba
 1. Vamos entrar no diretório onde estão armazenados os arquivos de configuração do Samba.
 <br>
+
+```bash
  cd /etc/samba
+```
+
 <br>
 2. É altamente recomendado criar uma cópia de segurança do arquivo de configuração original do Samba antes de realizar qualquer modificação.
 <br>
+
+```bash
  cp smb.conf smb.conf.backup
+```
+
 <br>
 3. Vamos configurá-lo de acordo com as suas necessidades.
 <br>
+
+```bash
  nano smb.conf
+```
+
 <br>
 
 ## Explicação das Configurações:
