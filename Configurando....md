@@ -218,4 +218,102 @@ a saída será o site que adicionamos:
 
 <br>
 
+# 4. DNS
+O BIND9, que significa Berkeley Internet Name Domain version 9, é amplamente reconhecido como um dos servidores de nomes de domínio (DNS) mais utilizados globalmente. Desenvolvido pela Internet Systems Consortium (ISC), o BIND9 é um software de código aberto que desempenha um papel crucial na infraestrutura da Internet ao possibilitar a tradução de nomes de domínio em endereços IP e vice-versa.
+
+## 4.1 Instalação
+Primeiramente, você deve acessar seu servidor com privilégios de superusuário. Depois, utilize o comando apt para instalar o BIND9, juntamente com algumas utilidades adicionais e a documentação:
+
+ sudo su
+ apt install bind9 bind9utils bind9-doc
+
+## 4.2 Configurando a Rede
+Vamos ajustar as configurações de rede para adotar um endereço IP fixo.
+
+Edite o arquivo 50-cloud-init.yaml para configurar um IP estático digitando o seguintes comandos:
+
+cd /etc/netplan
+nano 50-cloud-init.yaml
+
+<br>
+![Captura de tela 2024-06-17 164231](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/a831c11e-0a9f-4e21-a9f3-d0755c327d4d)
+<br>
+
+Aplique as configurações de rede:
+
+netplan apply
+Verifique se o IP foi configurado corretamente:
+
+ip a
+4.3 Configurando o BIND
+1. Vamos acessar o diretório de configuração do BIND e fazer alterações nos arquivos de configuração.
+
+cd /etc/bind
+ls -la
+
+2.  Vamos configurar as zonas DNS.
+
+nano named.conf.local
+Adicione as configurações para a zona direta e a zona reversa:
+
+![Captura de tela 2024-06-17 164928](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/b04a1079-bc43-496f-8194-984fd101c430)
+
+3. Vamos adicionar um servidor de encaminhamento DNS.
+
+ nano named.conf.options
+Adicione a seguinte configuração no arquivo: <br>
+![Captura de tela 2024-06-17 165138](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/aa46eb03-c9ab-4e65-b9e0-11d07ae87422) 
+<br>
+
+4. Vamos criar os arquivos de zona necessários.
+
+cp db.local db.joana.com
+nano db.joana.com
+
+Edite o arquivo db.joana.com para configurar a zona direta:
+<br>
+![Captura de tela 2024-06-17 165624](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/60137cc0-7172-49cd-8ec4-63312ab5ae89)
+<br>
+
+Copie o arquivo de exemplo db.0 para criar o arquivo de zona reversa:
+
+ cp db.0 db.1.168.192.in-addr.arpa
+ nano db.1.168.192.in-addr.arpa
+Edite o arquivo db.1.168.192.in-addr.arpa para configurar a zona reversa:
+<br>
+![Captura de tela 2024-06-17 165659](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/acaa67db-f9e5-466b-a137-13a9ca50e141)
+<br>
+
+5. Configurando o resolv.conf
+
+Abra o arquivo resolv.conf com o comando:
+
+ nano /etc/resolv.conf
+Em seguida, insira a linha abaixo para definir o servidor DNS:
+
+ nameserver 192.168.1.254
+
+6. Atualizando o arquivo hosts
+
+Edite o arquivo hosts com o comando:
+
+ nano /etc/hosts
+Adicione a entrada para o servidor DNS:
+
+ 192.168.1.254 www.joana.com
+
+## 4.4 Reiniciando o serviço BIND
+Para aplicar as configurações, reinicie o serviço BIND:
+
+  systemctl restart bind9
+Verifique o status do BIND para garantir que esteja funcionando corretamente:
+
+  systemctl status bind9
+
+## 4.5 Testando a configuração DNS
+Use o nslookup para testar a configuração DNS:
+
+ nslookup servidor.joana.com
+
+Ao seguir esses passos, você completará a instalação e configuração do servidor DNS BIND no seu Ubuntu Server. Essas configurações iniciais asseguram que o servidor DNS esteja preparado para traduzir nomes de domínio em endereços IP e vice-versa, tornando-o plenamente funcional para resolver consultas de DNS.
 
