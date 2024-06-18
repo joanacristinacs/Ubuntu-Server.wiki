@@ -359,15 +359,16 @@ Vamos adicionar um novo usuário FTP utilizando o comando:
 sudo adduser user1
 ## 5.4 Adicionando uma pasta para o usuário
 Vamos acessar o diretório do novo usuário e configurar uma pasta específica para FTP.
-
+<br> 
 cd /home/user1
 mkdir ftp
 Vamos modificar o arquivo /etc/passwd para definir o diretório FTP e impedir o login do usuário.
-
+<br> 
 nano /etc/passwd
 Encontre a linha correspondente ao usuário user1 e modifique-a para:
-
+<br> 
 user1:x:1001:1001:Usuario FTP 01,,,:/home/user1/ftp:/bin/nologin
+<br> 
 Ajuste as permissões da pasta ftp:
 
 chown user1:user1 ftp
@@ -383,7 +384,340 @@ Verifique o status do ProFTPD para garantir que esteja funcionando corretamente:
 
 ## 5.6 Testando a Configuração
 Vamos criar alguns arquivos de teste no diretório FTP:
-
-touch ftp/onepiece.mov
+<br> 
+touch ftp/onepiece.mov <br> 
 touch ftp/one-piece.jpg
+<br> 
 Ao seguir estes passos, você terá instalado e configurado o servidor FTP ProFTPD no seu Ubuntu Server. Essas configurações iniciais asseguram que o servidor esteja preparado para realizar transferências de arquivos de maneira segura e eficiente.
+
+# 6. Samba
+O Samba é um pacote de software livre amplamente usado em sistemas operacionais baseados em Unix, como Linux, para oferecer serviços de compartilhamento de arquivos e impressoras. Com o Samba, é possível configurar um servidor de arquivos acessível por máquinas Windows, além de permitir que servidores Linux se integrem a domínios Windows como controladores de domínio ou membros. O Samba também oferece várias funcionalidades avançadas, como a implementação de um controlador de domínio Active Directory, integração com serviços LDAP, autenticação via Kerberos e gerenciamento de permissões e quotas de usuários.
+
+## 6.1 Instalação
+Primeiramente, você deve acessar seu servidor com privilégios de superusuário. Depois, utilize o comando apt para instalar o Samba e seus pacotes comuns.
+
+  sudo su
+  apt install samba samba-common
+
+## 6.2 Configurando o Samba
+1. Vamos entrar no diretório onde estão armazenados os arquivos de configuração do Samba.
+<br>
+ cd /etc/samba
+<br>
+2. É altamente recomendado criar uma cópia de segurança do arquivo de configuração original do Samba antes de realizar qualquer modificação.
+<br>
+ cp smb.conf smb.conf.backup
+<br>
+3. Vamos configurá-lo de acordo com as suas necessidades.
+<br>
+ nano smb.conf
+<br>
+
+## Explicação das Configurações:
+
+- `[public]`: O nome do compartilhamento que é acessível publicamente.
+- `comment`: Uma descrição ou observação sobre o compartilhamento.
+- `path`: O caminho para o diretório que está sendo compartilhado.
+- `browsable`: Determina se o compartilhamento é visível para outros na rede.
+- `guest ok`: Permite que usuários convidados acessem o compartilhamento.
+- `read only`: Define se o compartilhamento está configurado apenas para leitura.
+- `create mask`: Especifica as permissões padrão aplicadas a novos arquivos criados dentro do compartilhamento.
+- `[joana]`: O nome do compartilhamento que é restrito para determinados usuários.
+- `valid users`: Lista de usuários autorizados a acessar o compartilhamento.
+
+## 6.3 Configurando as Pastas para Compartilhamento
+
+### 6.3.1 Configurando uma Pasta Pública
+
+1. Crie o diretório para a pasta pública:
+    ```bash
+    mkdir -p /srv/samba/public
+    ```
+2. Ajuste as permissões do diretório para permitir acesso público:
+    ```bash
+    chown -R nobody:nogroup /srv/samba/public
+    chmod -R 0775 /srv/samba/public
+    ```
+
+### 6.3.2 Configurando uma Pasta Privada
+
+1. Defina a senha do usuário para acesso ao Samba:
+    ```bash
+    smbpasswd -a joana
+    ```
+2. Crie um diretório para a pasta privada:
+    ```bash
+    mkdir -p /srv/samba/joana
+    ```
+    Ajuste as permissões do diretório para permitir acesso exclusivo ao usuário criado:
+    ```bash
+    chown -R joana:joana /srv/samba/joana
+    chmod -R 0770 /srv/samba/joana
+    ```
+
+## 6.4 Reiniciando o Serviço Samba
+
+Após fazer todas as configurações, precisamos reiniciar o serviço Samba para aplicar as alterações:
+```bash
+systemctl restart smbd
+```
+
+Vamos verificar se o serviço Samba está em execução e sem erros:
+```bash
+systemctl status smbd
+```
+
+Seguindo esses passos, você conseguiu instalar e configurar o Samba no seu servidor Ubuntu com sucesso. Agora, seu servidor está pronto para compartilhar arquivos tanto de maneira pública quanto de forma privada e segura. O Samba facilita a interoperabilidade entre sistemas Linux e Windows, tornando a gestão desses compartilhamentos eficiente e simples.
+
+# 7. ISC DHCP Server
+O ISC DHCP Server é uma implementação robusta e amplamente adotada do protocolo DHCP (Dynamic Host Configuration Protocol), desenvolvida pelo Internet Systems Consortium (ISC). Este software de código aberto é essencial para redes de qualquer tamanho, oferecendo uma solução confiável para a atribuição dinâmica de endereços IP e outras configurações de rede para dispositivos conectados.
+
+O ISC DHCP Server automatiza a distribuição de endereços IP e outras configurações de rede, como servidores DNS, gateways e máscaras de sub-rede, para computadores e dispositivos na rede. Isso simplifica a administração e aumenta a eficiência da rede. Além disso, ele suporta tanto o DHCPv4 quanto o DHCPv6, permitindo a configuração de redes que utilizam IPv4 ou IPv6.
+
+## 7. Configurando o ISC DHCP Server
+
+### 7.1 Instalação
+
+Primeiramente, acesse seu servidor com privilégios de superusuário. Em seguida, utilize o comando apt para instalar o pacote isc-dhcp-server:
+
+```bash
+sudo su
+apt install isc-dhcp-server
+```
+
+### 7.2 Configurando o ISC DHCP Server
+
+1. Especifique qual interface de rede será usada pelo servidor DHCP para fornecer endereços IP. Edite o arquivo `/etc/default/isc-dhcp-server`:
+
+    ```bash
+    nano /etc/default/isc-dhcp-server
+    ```
+
+2. Configure o arquivo com as seguintes linhas para definir a interface de rede usada pelo servidor DHCP:
+
+    ```plaintext
+    INTERFACESv4="eth0"
+    INTERFACESv6=""
+    ```
+
+    **Nota:** Substitua `eth0` pela interface de rede apropriada do seu servidor. Você pode verificar as interfaces de rede disponíveis com o comando `ip a`.
+
+3. Após definir a interface, edite o arquivo de configuração principal do servidor DHCP, localizado em `/etc/dhcp/dhcpd.conf`, para configurar o escopo de IP e outras opções de rede:
+
+    ```bash
+    nano /etc/dhcp/dhcpd.conf
+    ```
+
+    Adicione ou ajuste as seguintes linhas conforme necessário:
+
+    ```plaintext
+    default-lease-time 600;
+    max-lease-time 7200;
+    subnet 192.168.1.0 netmask 255.255.255.0 {
+        range 192.168.1.100 192.168.1.200;
+        option routers 192.168.1.1;
+        option subnet-mask 255.255.255.0;
+        option domain-name-servers 8.8.8.8, 8.8.4.4;
+        option domain-name "example.com";
+    }
+    ```
+
+    **Nota:** Ajuste os valores de acordo com as necessidades da sua rede.
+
+4. Reinicie o serviço do DHCP para aplicar as novas configurações:
+
+    ```bash
+    systemctl restart isc-dhcp-server
+    ```
+
+5. Verifique o status do servidor DHCP para garantir que ele está em execução e sem erros:
+
+    ```bash
+    systemctl status isc-dhcp-server
+    ```
+
+Seguindo esses passos, você terá o ISC DHCP Server instalado e configurado no seu servidor, pronto para distribuir endereços IP e outras configurações de rede para os dispositivos conectados.
+
+## 7.2 Configurando o ISC DHCP Server
+
+1. Primeiramente, especifique qual interface de rede será usada pelo servidor DHCP para fornecer endereços IP. Edite o arquivo `/etc/default/isc-dhcp-server`:
+
+    ```bash
+    nano /etc/default/isc-dhcp-server
+    ```
+
+2. Configure o arquivo com as seguintes linhas para definir a interface de rede usada pelo servidor DHCP:
+
+    ```plaintext
+    INTERFACESv4="eth0"
+    INTERFACESv6=""
+    ```
+
+    **Nota:** Substitua `eth0` pela interface de rede apropriada do seu servidor. Você pode verificar as interfaces de rede disponíveis com o comando `ip a`.
+
+3. Antes de editar o arquivo de configuração do DHCP, é uma boa prática fazer um backup do arquivo original:
+
+    ```bash
+    cd /etc/dhcp
+    cp dhcpd.conf dhcpd.conf.backup
+    ```
+
+4. Edite o arquivo de configuração `/etc/dhcp/dhcpd.conf` para definir as opções de configuração do DHCP. Use o comando abaixo para abrir o arquivo:
+
+    ```bash
+    nano /etc/dhcp/dhcpd.conf
+    ```
+
+5. Adicione ou edite as seguintes configurações conforme necessário:
+
+    ```plaintext
+    default-lease-time 600;
+    max-lease-time 7200;
+    subnet 192.168.1.0 netmask 255.255.255.0 {
+        range 192.168.1.100 192.168.1.200;
+        option routers 192.168.1.1;
+        option subnet-mask 255.255.255.0;
+        option domain-name-servers 8.8.8.8, 8.8.4.4;
+        option domain-name "example.com";
+    }
+    ```
+
+    **Nota:** Ajuste os valores de acordo com as necessidades da sua rede.
+
+6. Após definir a interface, reinicie o serviço do DHCP para aplicar as novas configurações:
+
+    ```bash
+    systemctl restart isc-dhcp-server
+    ```
+
+7. Verifique o status do servidor DHCP para garantir que ele está em execução e sem erros:
+
+    ```bash
+    systemctl status isc-dhcp-server
+    ```
+
+Seguindo esses passos, você terá o ISC DHCP Server instalado e configurado no seu servidor, pronto para distribuir endereços IP e outras configurações de rede para os dispositivos conectados.
+<br>
+![Captura de tela 2024-06-17 194741](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/b9160b4a-4bf0-49ec-9c77-c973d1d309d7)
+<br>
+
+## Explicação:
+
+- `default-lease-time`: Tempo padrão, em segundos, para a concessão de um endereço IP.
+- `max-lease-time`: Tempo máximo, em segundos, para a concessão de um endereço IP.
+- `ddns-update-style`: Modo de atualização do DNS (neste caso, definido como "none").
+- `authoritative`: Indica que este servidor DHCP é o principal na rede.
+- `subnet`: Define a sub-rede e sua máscara de sub-rede correspondente.
+- `range`: Intervalo de endereços IP que serão atribuídos.
+- `option subnet-mask`: Máscara de sub-rede.
+- `option routers`: Endereço IP do roteador (gateway).
+- `option domain-name`: Nome do domínio.
+- `option domain-name-servers`: Endereços dos servidores DNS.
+
+## 7.3 Reiniciando o Serviço DHCP
+
+Reinicie o serviço ISC DHCP Server para aplicar as mudanças:
+
+```bash
+systemctl restart isc-dhcp-server
+```
+
+Verifique o status do serviço para garantir que está funcionando corretamente:
+
+```bash
+systemctl status isc-dhcp-server
+```
+
+Ao seguir esses passos, você configurou com sucesso o ISC DHCP Server em seu servidor Ubuntu. Agora, esse servidor pode atribuir automaticamente endereços IP e outras configurações de rede aos dispositivos clientes na rede, facilitando a administração da rede.
+
+# 8. Squid
+
+O Squid é um software proxy amplamente usado, de código aberto, conhecido por melhorar o desempenho e a segurança das redes. Ele atua como um cache de proxy, armazenando conteúdos da web e outros serviços frequentemente acessados. Isso resulta em tempos de carregamento de páginas mais rápidos e menor uso da largura de banda da rede. Além do caching, o Squid fornece recursos avançados de controle de acesso, permitindo a filtragem de conteúdo e a aplicação de políticas de uso da internet.
+
+## 8. Instalando e Configurando o Squid
+
+### 8.1 Instalação
+
+Primeiramente, acesse seu servidor com privilégios de superusuário. Em seguida, utilize o comando apt para instalar o Squid:
+
+```bash
+sudo su
+apt install squid
+```
+
+### 8.2 Configurando o Squid
+
+1. É uma boa prática fazer um backup do arquivo de configuração original antes de fazer alterações:
+
+    ```bash
+    cd /etc/squid
+    cp squid.conf squid.conf.backup
+    ```
+
+2. Abra o arquivo de configuração do Squid com o nano:
+
+    ```bash
+    nano squid.conf
+    ```
+
+   Faça as seguintes alterações no arquivo:
+
+    ```plaintext
+    http_port 3128
+    visible_hostname joana
+    cache_mgr joana@joana.com
+    error_directory /usr/share/squid/errors/Portuguese
+    cache_dir ufs /var/spool/squid 1000 16 256
+    cache_mem 
+
+```plaintext
+    maximum_object_size 512 MB
+    cache_swap_low 70
+    cache_swap_high 95
+    acl blocked_websites dstdomain "/etc/squid/blocked.acl"
+    http_access deny blocked_websites
+    acl Safe_ports port 80
+    acl Safe_ports port 21
+    acl Safe_ports port 443
+    acl CONNECT method CONNECT
+    http_access deny !Safe_ports
+    acl localnet src 172.16.0.0/24
+    http_access allow localnet
+    http_access deny all
+    ```
+
+### Explicação das Configurações:
+
+- `http_port 3128`: Especifica a porta onde o Squid estará escutando as solicitações.
+- `visible_hostname joana`: Define o nome visível do servidor Squid.
+- `cache_mgr joana@joana.com`: Determina o email do administrador do cache.
+- `error_directory /usr/share/squid/errors/Portuguese`: Especifica o diretório onde estão os arquivos de erros em português.
+- `cache_dir ufs /var/spool/squid 1000 16 256`: Configura o diretório de cache e suas propriedades.
+- `cache_mem 1024 MB`: Define a quantidade de memória alocada para armazenar objetos em cache.
+- `maximum_object_size_in_memory 64 KB`: Define o tamanho máximo de um objeto armazenado na memória.
+- `maximum_object_size 512 MB`: Especifica o tamanho máximo de um objeto armazenado no cache.
+- `cache_swap_low 70` e `cache_swap_high 95`: Configuram os limites mínimo e máximo de uso do espaço de cache em disco.
+- `acl blocked_websites dstdomain "/etc/squid/blocked.acl"`: Define uma ACL para domínios de sites bloqueados.
+- `http_access deny blocked_websites`: Bloqueia o acesso aos sites definidos na ACL.
+- `acl Safe_ports`: Define portas seguras para conexões HTTP, FTP e HTTPS.
+- `acl CONNECT method CONNECT`: Especifica o método CONNECT para conexões seguras.
+- `http_access deny !Safe_ports`: Bloqueia o acesso a portas que não são seguras.
+- `acl localnet src 172.16.0.0/24`: Define uma ACL para a rede local.
+- `http_access allow localnet`: Permite o acesso HTTP para a rede local.
+- `http_access deny all`: Bloqueia todo o acesso HTTP que não esteja permitido explicitamente.
+
+### 8.3 Reiniciando o Serviço Squid
+
+Reinicie o serviço Squid para aplicar as mudanças:
+
+```bash
+systemctl restart squid
+```
+
+Verifique o status do serviço para garantir que está funcionando corretamente:
+
+```bash
+systemctl status squid
+```
+
+Ao seguir esses passos, você terá instalado e configurado o Squid no seu servidor Ubuntu com sucesso. O Squid agora estará pronto para gerenciar e filtrar o tráfego da rede, proporcionando uma navegação mais segura e eficiente.
