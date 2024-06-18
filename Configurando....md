@@ -212,12 +212,10 @@ Por fim, vamos testar o servidor web acessando o endereço 127.0.0.1, basta digi
 
  links 127.0.0.1
 a saída será o site que adicionamos:
+<br>
+
+![Captura de tela 2024-06-17 163340](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/d1a96da7-b729-459f-b70d-bbd894b19ce3)
 
 <br>
-![Captura de tela 2024-06-17 163011](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/7357a0d3-a0e9-4d91-bd6c-03804e921911)<br>
-
-
-<br>
-![Captura de tela 2024-06-17 163340](https://github.com/joanacristinacs/Ubuntu-Server/assets/114433945/6b9a6d77-4ed2-4b9d-b5df-0ea604ba865e) <br>
 
 
